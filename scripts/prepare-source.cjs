@@ -5,14 +5,9 @@ const AdmZip = require('adm-zip');
 const root = process.cwd();
 const chunkDir = path.join(root, 'source-data');
 const chunkNames = [
-  ...Array.from({ length: 9 }, (_, index) => `chunk-${index}.txt`),
-  'chunk-9a.txt',
-  'chunk-9b.txt',
-  'chunk-9c.txt',
-  'chunk-9d.txt',
-  'chunk-9e.txt',
-  'chunk-9f.txt',
-  'chunk-9g.txt',
+  ...'abcdefgh'.split('').map((letter) => `chunk-0${letter}.txt`),
+  ...Array.from({ length: 8 }, (_, index) => `chunk-${index + 1}.txt`),
+  ...'abcdefg'.split('').map((letter) => `chunk-9${letter}.txt`),
 ];
 const encoded = chunkNames
   .map((name) => fs.readFileSync(path.join(chunkDir, name), 'utf8').trim())
