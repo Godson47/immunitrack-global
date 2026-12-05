@@ -1,0 +1,8 @@
+{
+  "name": "immunitrack-global",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": { "bcryptjs": "^2.4.3", "jose": "^5.9.6", "lucide-react": "^0.468.0", "mongodb": "^6.12.0", "next": "^15.1.6", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": {}
+}
