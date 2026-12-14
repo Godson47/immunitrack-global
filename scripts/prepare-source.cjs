@@ -35,11 +35,11 @@ if (fs.existsSync(originalPagePath) && fs.existsSync(originalCssPath)) {
   let originalPage = fs.readFileSync(originalPagePath, 'utf8');
   if (!fs.existsSync(preservedPagePath)) {
     if (originalPage.startsWith('"use client";')) {
-      originalPage = originalPage.replace('"use client";', '"use client";\\nimport "./original-admin.css";');
+      originalPage = originalPage.replace('"use client";', '"use client";\nimport "./original-admin.css";');
     } else if (originalPage.startsWith("'use client';")) {
-      originalPage = originalPage.replace("'use client';", "'use client';\\nimport './original-admin.css';");
+      originalPage = originalPage.replace("'use client';", "'use client';\nimport './original-admin.css';");
     } else {
-      originalPage = "import './original-admin.css';\\n" + originalPage;
+      originalPage = "import './original-admin.css';\n" + originalPage;
     }
     fs.writeFileSync(preservedPagePath, originalPage, 'utf8');
     fs.copyFileSync(originalCssPath, preservedCssPath);
