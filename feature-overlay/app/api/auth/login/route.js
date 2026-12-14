@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { getDb, bcrypt, setSession, publicUser } from "../../../../lib/immunitrack-auth";
 export async function POST(request) {
   try {
@@ -14,18 +15,18 @@ export async function POST(request) {
         else { const result = await db.collection("users").insertOne({ ...update, createdAt: new Date() }); user = { ...update, _id: result.insertedId }; }
         user = await db.collection("users").findOne({ email });
       }
-      const response = Response.json({ user: publicUser(user) });
+      const response = NextResponse.json({ user: publicUser(user) });
       await setSession(response, user);
       return response;
     }
     if (!user || user.status === "disabled" || !(await bcrypt.compare(String(password || ""), user.passwordHash || user.password || ""))) {
-      return Response.json({ error: "Email or password is incorrect." }, { status: 401 });
+      return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
     }
-    const response = Response.json({ user: publicUser(user) });
+    const response = NextResponse.json({ user: publicUser(user) });
     await setSession(response, user);
     return response;
   } catch (error) {
     console.error("Login failed", error);
-    return Response.json({ error: "Unable to sign in right now. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: "Unable to sign in right now. Please try again." }, { status: 500 });
   }
 }
