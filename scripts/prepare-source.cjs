@@ -24,6 +24,27 @@ if (archive.length !== 29327) {
 
 new AdmZip(archive).extractAllTo(root, true);
 
+// Preserve the original application page and stylesheet before the public homepage
+// overlay is applied. This keeps the previous administration interface available at /admin.
+const appDir = path.join(root, 'app');
+const originalPagePath = path.join(appDir, 'page.jsx');
+const originalCssPath = path.join(appDir, 'globals.css');
+const preservedPagePath = path.join(appDir, 'original-admin-page.jsx');
+const preservedCssPath = path.join(appDir, 'original-admin.css');
+if (fs.existsSync(originalPagePath) && fs.existsSync(originalCssPath)) {
+  let originalPage = fs.readFileSync(originalPagePath, 'utf8');
+  if (!fs.existsSync(preservedPagePath)) {
+    const directive = /^(['"])use client\\1;?/;
+    if (directive.test(originalPage)) {
+      originalPage = originalPage.replace(directive, (match) => match + "\\nimport './original-admin.css';");
+    } else {
+      originalPage = "import './original-admin.css';\\n" + originalPage;
+    }
+    fs.writeFileSync(preservedPagePath, originalPage, 'utf8');
+    fs.copyFileSync(originalCssPath, preservedCssPath);
+  }
+}
+
 // Apply maintained feature files after extracting the original application bundle.
 const overlayDir = path.join(root, 'feature-overlay');
 if (fs.existsSync(overlayDir)) {
