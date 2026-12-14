@@ -24,6 +24,12 @@ if (archive.length !== 29327) {
 
 new AdmZip(archive).extractAllTo(root, true);
 
+// Apply maintained feature files after extracting the original application bundle.
+const overlayDir = path.join(root, 'feature-overlay');
+if (fs.existsSync(overlayDir)) {
+  fs.cpSync(overlayDir, root, { recursive: true, force: true });
+}
+
 if (!fs.existsSync(path.join(root, 'app', 'page.jsx')) || !fs.existsSync(path.join(root, 'app', 'api'))) {
   throw new Error('ImmuniTrack source extraction failed: app source was not found.');
 }
