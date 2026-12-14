@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { MongoClient, ObjectId } from "mongodb";
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
