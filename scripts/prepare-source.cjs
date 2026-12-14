@@ -34,9 +34,10 @@ const preservedCssPath = path.join(appDir, 'original-admin.css');
 if (fs.existsSync(originalPagePath) && fs.existsSync(originalCssPath)) {
   let originalPage = fs.readFileSync(originalPagePath, 'utf8');
   if (!fs.existsSync(preservedPagePath)) {
-    const directive = /^(['"])use client\\1;?/;
-    if (directive.test(originalPage)) {
-      originalPage = originalPage.replace(directive, (match) => match + "\\nimport './original-admin.css';");
+    if (originalPage.startsWith('"use client";')) {
+      originalPage = originalPage.replace('"use client";', '"use client";\\nimport "./original-admin.css";');
+    } else if (originalPage.startsWith("'use client';")) {
+      originalPage = originalPage.replace("'use client';", "'use client';\\nimport './original-admin.css';");
     } else {
       originalPage = "import './original-admin.css';\\n" + originalPage;
     }
